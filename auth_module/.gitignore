@@ -1,0 +1,50 @@
+# Build directories
+build/
+cmake-build-*/
+out/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Compiled files
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
+*.dylib
+*.exe
+
+# Database
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Logs
+logs/
+*.log
+
+# Certificates (keep the script, ignore generated files)
+certs/*.crt
+certs/*.key
+certs/*.csr
+
+# Config with secrets
+config.local.json
+config.production.json
+
+# Dependencies
+vendor/
+node_modules/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
