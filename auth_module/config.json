@@ -1,0 +1,49 @@
+{
+    "ssl": {
+        "cert": "certs/server.crt",
+        "key": "certs/server.key"
+    },
+    "listeners": [
+        {
+            "address": "0.0.0.0",
+            "port": 8080,
+            "https": false
+        },
+        {
+            "address": "0.0.0.0",
+            "port": 8443,
+            "https": true,
+            "cert": "certs/server.crt",
+            "key": "certs/server.key"
+        }
+    ],
+    "db_clients": [
+        {
+            "name": "default",
+            "rdbms": "sqlite3",
+            "filename": "auth.db",
+            "is_fast": false,
+            "number_of_connections": 1
+        }
+    ],
+    "app": {
+        "number_of_threads": 4,
+        "enable_session": false,
+        "document_root": "./public",
+        "home_page": "index.html",
+        "use_gzip": true,
+        "client_max_body_size": "10M",
+        "log": {
+            "log_path": "./logs",
+            "logfile_base_name": "auth_server",
+            "log_size_limit": 10485760,
+            "log_level": "INFO"
+        },
+        "idle_connection_timeout": 60
+    },
+    "custom_config": {
+        "jwt_secret": "your-super-secret-key-change-in-production-min-256-bits",
+        "jwt_issuer": "drogon-auth",
+        "token_expiration": 86400
+    }
+}
